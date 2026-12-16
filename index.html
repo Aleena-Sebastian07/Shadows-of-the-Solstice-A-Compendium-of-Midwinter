@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shadows of the Solstice — Yuletide Myths &amp; Folklore</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0d1117;
+      --bg-midnight: #151b26;
+      --card-surface: rgba(27, 34, 48, 0.88);
+      --card-hover: rgba(34, 43, 60, 0.95);
+      --gold-antique: #c8a96e;
+      --gold-dim: rgba(200, 169, 110, 0.25);
+      --oxblood-muted: #5c232c;
+      --parchment: #e8e2d5;
+      --slate-muted: #9aa3b2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 50% 0%, #1d2638 0%, var(--bg-obsidian) 72%);
+      color: var(--parchment);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 3rem 1.25rem 5rem;
+      overflow-x: hidden;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--gold-dim);
+      animation: fadeRise 0.9s ease-out both;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-antique);
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      letter-spacing: 0.06em;
+      color: var(--parchment);
+      margin-bottom: 0.75rem;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .ornament {
+      color: var(--gold-antique);
+      letter-spacing: 0.45em;
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+      opacity: 0.85;
+    }
+
+    header p {
+      color: var(--slate-muted);
+      font-style: italic;
+      font-size: 1.22rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    button {
+      background: rgba(13, 17, 23, 0.7);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-antique);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    button:hover {
+      background: var(--gold-dim);
+      color: var(--parchment);
+    }
+
+    .category-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-antique);
+      margin: 2.5rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .category-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--gold-dim);
+    }
+
+    details {
+      background: var(--card-surface);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--gold-dim);
+      border-left: 3px solid var(--oxblood-muted);
+      margin-bottom: 0.85rem;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    details:hover {
+      transform: translateX(3px);
+    }
+
+    details[open] {
+      background: var(--card-hover);
+      border-left-color: var(--gold-antique);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--parchment);
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .origin-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--gold-antique);
+      margin-left: 0.5rem;
+    }
+
+    .chevron {
+      color: var(--gold-antique);
+      font-size: 0.85rem;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .lore-body {
+      padding: 0.95rem 1.4rem 1.3rem;
+      border-top: 1px solid rgba(200, 169, 110, 0.14);
+      color: #d6cfc2;
+      animation: fadeIn 0.3s ease;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--gold-dim);
+      font-size: 0.95rem;
+      color: var(--slate-muted);
+      font-style: italic;
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="eyebrow">A Compendium of Midwinter</div>
+      <h1>Shadows of the Solstice</h1>
+      <div class="ornament">&#10022; &bull; &#10022; &bull; &#10022;</div>
+      <p>An archive of eerie winter spirits, haunted carol origins, and ancient Yuletide customs whispered across centuries. Open any ledger entry below to reveal its story.</p>
+    </header>
+
+    <div class="controls">
+      <button type="button" onclick="toggleAll(true)">Expand All</button>
+      <button type="button" onclick="toggleAll(false)">Collapse All</button>
+    </div>
+
+    <!-- CATEGORY I -->
+    <div class="category-title">I. Folklore Figures &amp; Winter Creatures</div>
+
+    <details>
+      <summary>
+        <span>Krampus <span class="origin-tag">— Austria &amp; Bavaria</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        This horned, half-goat, half-demon figure serves as St. Nicholas's dark counterpart, rattling chains and carrying birch switches to punish misbehaving children during <em>Krampusnacht</em> on December 5.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span>The Yule Cat (J&oacute;lak&ouml;tturinn) <span class="origin-tag">— Iceland</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        According to Icelandic legend, a giant, vicious feline prowls the snowy countryside on Christmas Eve and eats anyone who has not received at least one new piece of clothing before the holiday—a myth originally used by farmers to encourage workers to finish processing autumn wool on time.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span>La Befana <span class="origin-tag">— Italy</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        In Italian folklore, an elderly witch riding a broomstick skipped joining the Three Wise Men on their journey to Bethlehem and has spent every Epiphany Eve (January 5) flying down chimneys to leave sweets for good children and coal for naughty ones.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span>Mari Lwyd <span class="origin-tag">— Wales</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        Celebrated between Christmas and Twelfth Night, villagers carry a decorated horse skull mounted on a pole under a white sheet from door to door, challenging homeowners to a rhyming battle of wits (<em>pwnco</em>) for entry, food, and drink.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span>Frau Perchta &amp; The Wild Hunt <span class="origin-tag">— Alpine Europe</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        Known as the "Belly-Slitter," this Alpine winter spirit roams during the Twelve Days of Christmas to reward tidy, hardworking households with silver coins and punish lazy ones.
+      </div>
+    </details>
+
+    <!-- CATEGORY II -->
+    <div class="category-title">II. Music &amp; Carol Legends</div>
+
+    <details>
+      <summary>
+        <span>Silent Night &amp; The Broken Organ <span class="origin-tag">— Austria</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        Popular folklore holds that starving church mice chewed through the bellows of St. Nicholas Church's organ in Oberndorf on Christmas Eve 1818, forcing Joseph Mohr and Franz Xaver Gruber to compose <em>Stille Nacht</em> hastily for guitar and two voices—though historians note flooding and rust were the actual culprits.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span>The Coventry Carol &amp; The Herod Mystery Play <span class="origin-tag">— England</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        Folk tradition ties this haunting 16th-century lullaby to medieval guild pageants in Coventry, where male actors dressed as Bethlehem mothers sang to their babies just before King Herod's soldiers arrived in the play.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span>The Fossegrim &amp; Winter Fiddling Lore <span class="origin-tag">— Scandinavia</span></span>
+        <span class="chevron">&#9662;</span>
