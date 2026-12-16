@@ -323,3 +323,107 @@
       <summary>
         <span>The Fossegrim &amp; Winter Fiddling Lore <span class="origin-tag">— Scandinavia</span></span>
         <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        In Nordic <em>Jul</em> lore, solitary winter fiddlers were warned not to play near frozen waterfalls at midnight lest the <em>Fossegrim</em> (a water spirit) offer to teach them supernatural violin mastery in exchange for a sacrificial Christmas ham.
+      </div>
+    </details>
+
+    <div class="category-title">III. Celebration, Food &amp; Object Myths</div>
+
+    <details>
+      <summary>
+        <span>The Christmas Spider &amp; Tinsel <span class="origin-tag">— Ukraine &amp; Eastern Europe</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        In this beloved folk tale, a poor widow could not afford decorations for her family's Christmas tree, so spiders spun intricate webs across the branches overnight that turned into shimmering silver and gold at dawn—inspiring tinsel and the tradition of hiding a spider ornament (<em>pavuchky</em>) on the tree.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span>The Candy Cane's Choirboy Origin <span class="origin-tag">— Germany, 1670</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        Legend states that a choirmaster at Cologne Cathedral bent white sugar sticks into shepherd's crooks to keep noisy children quiet during a long Living Cr&egrave;che service, with red stripes added centuries later.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span>The Christmas Pickle (Weihnachtsgurke) <span class="origin-tag">— German-American Myth</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        Often billed as an old German custom in which the child who spots a hidden glass pickle ornament wins an extra gift, the story is actually a late-19th-century American marketing myth created by Woolworth's to sell imported German blown-glass ornaments.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span>The Mistletoe Peace Truce <span class="origin-tag">— Norse &amp; Celtic Mythology</span></span>
+        <span class="chevron">&#9662;</span>
+      </summary>
+      <div class="lore-body">
+        Rooted in the Norse myth of the god Baldr—whose mother Frigg declared mistletoe a symbol of love after it was used to slay him—ancient Celts and Scandinavians hung mistletoe over doorways as a sign of peace, where enemies had to lay down weapons and kiss in truce until the next day.
+      </div>
+    </details>
+
+    <footer>
+      Winter Solstice &amp; Yuletide Folklore Archive
+    </footer>
+  </div>
+
+  <script>
+    function toggleAll(openState) {
+      document.querySelectorAll('details').forEach((item) => {
+        item.open = openState;
+      });
+    }
+
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const flakes = Array.from({ length: 65 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2 + 0.7,
+      speedY: Math.random() * 0.55 + 0.2,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      flakes.forEach((f) => {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(232, 226, 213, ${f.opacity})`;
+        ctx.fill();
+
+        f.y += f.speedY;
+        f.x += f.drift + Math.sin(f.y * 0.01) * 0.15;
+
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      });
+      requestAnimationFrame(drawSnow);
+    }
+
+    drawSnow();
+  </script>
+</body>
+</html>
